@@ -1,0 +1,2673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OneClickLoan - Your Financial Partner</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8fafc;
+        }
+
+        .header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-icon {
+            margin-right: 10px;
+        }
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            list-style: none;
+        }
+
+        .nav-item {
+            position: relative;
+            margin: 0 15px;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            padding: 25px 0;
+            display: flex;
+            align-items: center;
+            transition: color 0.3s;
+        }
+
+        .nav-link:hover {
+            color: #4e25c9;
+        }
+
+        .nav-link i {
+            margin-left: 5px;
+            font-size: 12px;
+        }
+
+        .dropdown {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 200px;
+            background: white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+            z-index: 100;
+        }
+
+        .nav-item:hover .dropdown {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-item {
+            padding: 12px 20px;
+            border-bottom: 1px solid #f1f1f1;
+        }
+
+        .dropdown-item:last-child {
+            border-bottom: none;
+        }
+
+        .dropdown-link {
+            text-decoration: none;
+            color: #333;
+            display: block;
+            transition: color 0.3s;
+        }
+
+        .dropdown-link:hover {
+            color: #4e25c9;
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: #333;
+            z-index: 1001;
+        }
+
+        @media (max-width: 1024px) {
+            .hamburger {
+                display: block;
+            }
+
+            .nav-menu {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background: white;
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 20px;
+                transition: left 0.3s ease;
+                overflow-y: auto;
+                z-index: 999;
+            }
+
+            .nav-menu.active {
+                left: 0;
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            }
+
+            .nav-item {
+                width: 100%;
+                margin: 0;
+                border-bottom: 1px solid #f1f1f1;
+            }
+
+            .nav-link {
+                padding: 15px 0;
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .dropdown {
+                 position: static;
+                 width: 100%;
+                 box-shadow: none;
+                 opacity: 1;
+                 visibility: visible;
+                 transform: none;
+                 max-height: 0;
+                 overflow: hidden;
+                 transition: max-height 0.3s ease;
+                 margin-left: 15px;
+              }
+
+            .nav-btn {
+              display: none;
+            }
+            .nav-item.active .dropdown {
+                max-height: 500px;
+            }
+
+            .dropdown-item {
+                padding-left: 30px;
+            }
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Animation Classes */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .slide-in-left {
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: all 0.6s ease;
+        }
+
+        .slide-in-left.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .slide-in-right {
+            opacity: 0;
+            transform: translateX(50px);
+            transition: all 0.6s ease;
+        }
+
+        .slide-in-right.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .delay-1 {
+            transition-delay: 0.2s;
+        }
+
+        .delay-2 {
+            transition-delay: 0.4s;
+        }
+
+        .delay-3 {
+            transition-delay: 0.6s;
+        }
+
+        .hero-section {
+            background: linear-gradient(135deg, #ff7a00, #007bff);
+            color: white;
+            padding: 40px 0 60px;
+            margin-top: 0;
+        }
+
+        .hero-content {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .hero-content h1 {
+            font-size: 48px;
+            font-weight: bold;
+            margin-bottom: 16px;
+            line-height: 1.2;
+        }
+
+        .hero-content p {
+            font-size: 20px;
+            opacity: 0.9;
+        }
+
+        .product-nav {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-bottom: 60px;
+            flex-wrap: wrap;
+        }
+
+        .product-nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            padding: 16px 12px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            min-width: 120px;
+            opacity: 0.7;
+            background: rgba(255, 140, 60, 0.15);
+            border: 1px solid rgba(255, 140, 60, 0.3);
+            backdrop-filter: blur(8px);
+
+        }
+
+        .product-nav-item:hover,
+        .product-nav-item.active {
+            background: rgba(255, 255, 255, 0.1);
+            opacity: 1;
+        }
+
+        .product-nav-item.active {
+            border-bottom: 2px solid white;
+        }
+
+        .product-nav-item span {
+            font-size: 14px;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .loan-section-hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .loan-content h2 {
+            font-size: 36px;
+            font-weight: bold;
+            margin-bottom: 16px;
+        }
+
+        .loan-content p {
+            font-size: 18px;
+            margin-bottom: 32px;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        .loan-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #ff7a00, #005eff);
+            color: white;
+            border: 2px solid ;
+            padding: 16px 24px;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 16px;
+            text-align: center;
+            text-decoration: none;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #007bff, #ff7a00);
+            color: #ff7a00;
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #4e25c9;
+            border: none;
+            padding: 16px 24px;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 16px;
+        }
+
+        .btn-secondary:hover {
+            background: #f8fafc;
+            transform: translateY(-2px);
+        }
+
+        .loan-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .product-image-container {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .product-main-image {
+            max-width: 400px;
+            height: auto;
+            transition: all 0.3s ease;
+            border-radius: 12px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        .decorative-stars {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+
+        .decorative-stars .star {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 24px;
+            animation: twinkle 2s infinite;
+        }
+
+        .decorative-stars .star:nth-child(1) {
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .decorative-stars .star:nth-child(2) {
+            bottom: 10%;
+            right: 10%;
+            animation-delay: 1s;
+        }
+
+        .categories-section {
+            padding: 60px 0;
+            background: #f8fafc;
+            position: relative;
+        }
+        
+        .credit-banner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: #222;
+            color: white;
+            padding: 16px 24px;
+        }
+        
+        .credit-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .credit-left img {
+            width: 48px;
+            height: 48px;
+        }
+        
+        .credit-left span {
+            font-size: 18px;
+            font-weight: 600;
+        }
+        
+        .credit-left .highlight {
+            color: #24d07c;
+        }
+
+        .highlight {
+            display: inline-block;
+            animation: zoomInOut 1.5s infinite ease-in-out;
+        }
+
+        @keyframes zoomInOut {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+        
+        .check-button {
+            background-color: #24d07c;
+            color: black;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: background 0.3s;
+            margin-right: 50px;
+        }
+        
+        .check-button:hover {
+            background-color: #1ab96a;
+        }
+
+        /* NEW: Modern Categories Section */
+        .modern-categories {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+        }
+
+        .modern-categories-title {
+            text-align: center;
+            font-size: 42px;
+            font-weight: 800;
+            margin-bottom: 60px;
+            background: linear-gradient(135deg, #4e25c9, #F19744);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+        }
+
+        .modern-categories-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, #4e25c9, #F19744);
+            border-radius: 2px;
+        }
+
+        .modern-categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .modern-category-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .modern-category-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(135deg, #4e25c9, #F19744);
+        }
+
+        .modern-category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .modern-category-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #4e25c9, #F19744);
+            color: white;
+            font-size: 28px;
+        }
+
+        .modern-category-card h3 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #1a1a1a;
+        }
+
+        .modern-category-card p {
+            color: #6b7280;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .modern-category-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #4e25c9;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .modern-category-link:hover {
+            gap: 12px;
+            color: #F19744;
+        }
+
+        /* NEW: Enhanced Loan Options Section */
+        .enhanced-loan-options {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .enhanced-loan-title {
+            text-align: center;
+            font-size: 42px;
+            font-weight: 800;
+            margin-bottom: 60px;
+            background: linear-gradient(135deg, #4e25c9, #F19744);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+        }
+
+        .enhanced-loan-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, #4e25c9, #F19744);
+            border-radius: 2px;
+        }
+
+        .enhanced-loan-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .enhanced-loan-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .enhanced-loan-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(78, 37, 201, 0.05), rgba(241, 151, 68, 0.05));
+            z-index: -1;
+        }
+
+        .enhanced-loan-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .enhanced-loan-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            background: linear-gradient(135deg, #4e25c9, #F19744);
+            color: white;
+            font-size: 32px;
+        }
+
+        .enhanced-loan-card h3 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #1a1a1a;
+        }
+
+        .enhanced-loan-card p {
+            color: #6b7280;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .enhanced-loan-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #4e25c9, #F19744);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .enhanced-loan-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(78, 37, 201, 0.3);
+        }
+
+        /* NEW: Enhanced Recommendation Section */
+        .enhanced-recommendation {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .enhanced-recommendation::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" opacity="0.03"><polygon fill="%234e25c9" points="0,1000 1000,0 1000,1000"/></svg>');
+            background-size: cover;
+        }
+
+        .enhanced-recommendation-title {
+            text-align: center;
+            font-size: 42px;
+            font-weight: 800;
+            margin-bottom: 80px;
+            background: linear-gradient(135deg, #4e25c9, #F19744);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+            z-index: 1;
+        }
+
+        .enhanced-recommendation-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, #4e25c9, #F19744);
+            border-radius: 2px;
+        }
+
+        .enhanced-steps-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            position: relative;
+            z-index: 1;
+        }
+
+        .enhanced-steps-container::before {
+            content: '';
+            position: absolute;
+            top: 80px;
+            left: 10%;
+            width: 80%;
+            height: 4px;
+            background: linear-gradient(to right, #4e25c9, #F19744);
+            z-index: -1;
+        }
+
+        .enhanced-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            width: 30%;
+            position: relative;
+        }
+
+        .enhanced-step-number {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #4e25c9, #F19744);
+            color: white;
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 20px rgba(78, 37, 201, 0.3);
+            position: relative;
+            z-index: 2;
+        }
+
+        .enhanced-step-content {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s ease;
+        }
+
+        .enhanced-step:hover .enhanced-step-content {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .enhanced-step-content h3 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #1a1a1a;
+        }
+
+        .enhanced-step-content p {
+            color: #6b7280;
+            line-height: 1.6;
+        }
+
+        .enhanced-recommendation-btn {
+            display: block;
+            margin: 60px auto 0;
+            background: linear-gradient(135deg, #4e25c9, #F19744);
+            color: white;
+            padding: 16px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 18px;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            text-align: center;
+            width: fit-content;
+            box-shadow: 0 10px 20px rgba(78, 37, 201, 0.3);
+            position: relative;
+            z-index: 1;
+        }
+
+        .enhanced-recommendation-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(78, 37, 201, 0.4);
+        }
+
+        /* NEW: Enhanced Testimonials Section */
+        .enhanced-testimonials {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .enhanced-testimonials-title {
+            text-align: center;
+            font-size: 42px;
+            font-weight: 800;
+            margin-bottom: 60px;
+            background: linear-gradient(135deg, #4e25c9, #F19744);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+        }
+
+        .enhanced-testimonials-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, #4e25c9, #F19744);
+            border-radius: 2px;
+        }
+
+        .enhanced-testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .enhanced-testimonial-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s ease;
+            position: relative;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .enhanced-testimonial-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .enhanced-testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 80px;
+            color: rgba(78, 37, 201, 0.1);
+            font-family: Georgia, serif;
+            line-height: 1;
+        }
+
+        .enhanced-testimonial-text {
+            font-size: 16px;
+            line-height: 1.6;
+            color: #374151;
+            margin-bottom: 25px;
+            font-style: italic;
+            position: relative;
+            z-index: 1;
+        }
+
+        .enhanced-testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .enhanced-author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .enhanced-author-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .enhanced-author-info h4 {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 5px;
+        }
+
+        .enhanced-author-info p {
+            font-size: 14px;
+            color: #6b7280;
+        }
+
+        .knowledge-section {
+            padding: 60px 0;
+            background: white;
+        }
+
+        .knowledge-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .knowledge-header h2 {
+            font-size: 36px;
+            font-weight: bold;
+            color: #1a1a1a;
+        }
+
+        .more-blogs {
+            color: #4e25c9;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 16px;
+            transition: color 0.2s;
+        }
+
+        .more-blogs:hover {
+            color: #3a1b9c;
+        }
+
+        .knowledge-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .knowledge-featured {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e2e8f0;
+        }
+
+        .knowledge-visual {
+            background: linear-gradient(135deg, #4e25c9, #F19744);
+            padding: 32px;
+            color: white;
+            position: relative;
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .knowledge-title {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 24px;
+            z-index: 2;
+            position: relative;
+        }
+
+        .phone-mockup {
+            position: absolute;
+            right: 24px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 130px;
+            height: 180px;
+            background: #1a1a1a;
+            border-radius: 8px;
+            padding: 8px;
+        }
+
+        .phone-screen {
+            width: 110px;
+            height: 160px;
+            background: #000;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background-image: url('https://i.ibb.co/vvK7M6NN/Untitled-design-removebg-preview.png');
+            background-size: contain; 
+            background-repeat: no-repeat; 
+            background-position: center;
+        }
+
+        .phone-rupee-symbol {
+            font-size: 24px;
+            color: #fbbf24;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .coins {
+            display: flex;
+            gap: 4px;
+        }
+
+        .coin {
+            width: 16px;
+            height: 16px;
+            background: #fbbf24;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 8px;
+            color: #000;
+            font-weight: bold;
+            animation: bounce 2s infinite;
+        }
+
+        .coin:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .coin:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-4px); }
+        }
+
+        .knowledge-subtitle {
+            padding: 24px;
+        }
+
+        .knowledge-subtitle p {
+            color: #6b7280;
+            font-size: 16px;
+            line-height: 1.5;
+            margin-bottom: 12px;
+        }
+
+        .download-app-btn {
+            display: inline-block;
+            background: #4e25c9;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 15px;
+            transition: all 0.3s;
+        }
+
+        .download-app-btn:hover {
+            background: #3a1b9c;
+            transform: translateY(-2px);
+        }
+
+        .article-meta {
+            display: flex;
+            gap: 16px;
+            font-size: 14px;
+            color: #9ca3af;
+        }
+
+        .knowledge-list {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .knowledge-item {
+            padding: 20px 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .knowledge-item:last-child {
+            border-bottom: none;
+        }
+
+        .knowledge-item h4 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+
+        .emi-calculator-section {
+            padding: 60px 0;
+            background: #f8fafc;
+        }
+
+        .emi-calculator-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+        }
+
+        .emi-calculator-form {
+            background: white;
+            border-radius: 16px;
+            padding: 32px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e2e8f0;
+        }
+
+        .emi-calculator-form h3 {
+            font-size: 24px;
+            color: #4e25c9;
+            margin-bottom: 24px;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #4b5563;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #4e25c9;
+        }
+
+        .range-slider {
+            width: 100%;
+            margin-top: 10px;
+            -webkit-appearance: none;
+            height: 8px;
+            border-radius: 5px;
+            background: #d1d5db;
+            outline: none;
+        }
+
+        .range-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #4e25c9;
+            cursor: pointer;
+        }
+
+        .range-slider::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #4e25c9;
+            cursor: pointer;
+        }
+
+        .calculate-btn {
+            background: #4e25c9;
+            color: white;
+            border: none;
+            padding: 16px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 16px;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        .calculate-btn:hover {
+            background: #3a1b9c;
+        }
+
+        .emi-result {
+            background: white;
+            border-radius: 16px;
+            padding: 32px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e2e8f0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .emi-result h3 {
+            font-size: 24px;
+            color: #4e25c9;
+            margin-bottom: 24px;
+            text-align: center;
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .result-item:last-child {
+            border-bottom: none;
+        }
+
+        .result-label {
+            color: #6b7280;
+            font-weight: 500;
+        }
+
+        .result-value {
+            font-weight: 600;
+            color: #1a1a1a;
+        }
+
+        .result-value.emi {
+            font-size: 24px;
+            color: #4e25c9;
+        }
+
+        /* Enhanced Footer Styles */
+        .footer {
+            background: linear-gradient(135deg, #0c1a3b 0%, #1f2937 100%);
+            color: white;
+            padding: 3rem 0 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(135deg, #f19744 0%, #4e25c9 100%);
+        }
+
+        .footer-wave {
+            position: absolute;
+            top: -2px;
+            left: 0;
+            width: 100%;
+            overflow: hidden;
+            line-height: 0;
+        }
+
+        .footer-wave svg {
+            position: relative;
+            display: block;
+            width: calc(100% + 1.3px);
+            height: 50px;
+        }
+
+        .footer-wave .shape-fill {
+            fill: #0c1a3b;
+        }
+
+        .footer-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-brand {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            margin-bottom: 2rem;
+        }
+
+        .footer-logo-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-logo-img {
+            height: 50px;
+        }
+
+        .footer-logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #f19744 0%, #4e25c9 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .footer-description {
+            color: #d1d5db;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+            max-width: 300px;
+        }
+
+        .social-links {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .follow-text {
+            font-weight: 600;
+            color: #d1d5db;
+            font-size: 0.9rem;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .social-icon::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 100%;
+            background: linear-gradient(135deg, #f19744 0%, #4e25c9 100%);
+            transition: width 0.3s ease;
+            z-index: -1;
+        }
+
+        .social-icon:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(78, 37, 201, 0.4);
+        }
+
+        .social-icon:hover::before {
+            width: 100%;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-column h3 {
+            font-weight: 600;
+            margin-bottom: 1rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 30px;
+            height: 2px;
+            background: linear-gradient(135deg, #f19744 0%, #4e25c9 100%);
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column li {
+            margin-bottom: 0.5rem;
+            transform: translateX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .footer-column li:hover {
+            transform: translateX(5px);
+        }
+
+        .footer-column a {
+            color: #d1d5db;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-column a:hover {
+            color: #f19744;
+        }
+
+        .footer-column a i {
+            font-size: 0.8rem;
+            transition: transform 0.3s ease;
+        }
+
+        .footer-column a:hover i {
+            transform: translateX(3px);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .footer-legal {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .footer-legal a {
+            color: #d1d5db;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .footer-legal a:hover {
+            color: #f19744;
+        }
+
+        .footer-copyright {
+            color: #9ca3af;
+            font-size: 0.9rem;
+            text-align: center;
+        }
+
+        .footer-disclaimer {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+        }
+
+        .footer-disclaimer h4 {
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #f19744;
+        }
+
+        .footer-disclaimer p {
+            color: #d1d5db;
+            font-size: 0.85rem;
+            line-height: 1.5;
+        }
+
+        /* Floating Elements Animation */
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+            0% { transform: translate(0, 0px); }
+            50% { transform: translate(0, 10px); }
+            100% { transform: translate(0, -0px); }
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.2); }
+        }
+
+        /* Responsive Styles */
+        @media (min-width: 640px) {
+            .hero-content h1 {
+                font-size: 36px;
+            }
+            
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 768px) {
+            .container {
+                padding: 0 30px;
+            }
+            
+            .hero-content h1 {
+                font-size: 4rem;
+            }
+            
+            .loan-section-hero {
+                grid-template-columns: 1fr 1fr;
+                gap: 60px;
+                text-align: left;
+            }
+            
+            .footer-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .footer-brand {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+            }
+
+            .social-links {
+                flex-direction: row;
+                align-items: center;
+            }
+
+            .footer-bottom {
+                flex-direction: row;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .footer-grid {
+                grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .hero-content h1 {
+                font-size: 36px;
+            }
+            
+            .loan-section-hero {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                text-align: center;
+            }
+            
+            .enhanced-steps-container {
+                flex-direction: column;
+                gap: 40px;
+            }
+            
+            .enhanced-steps-container::before {
+                display: none;
+            }
+            
+            .enhanced-step {
+                width: 100%;
+            }
+            
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .emi-calculator-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 16px;
+            }
+            
+            .hero-content h1 {
+                font-size: 28px;
+            }
+            
+            .hero-content p {
+                font-size: 16px;
+            }
+            
+            .product-nav {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            
+            .product-nav-item {
+                min-width: auto;
+                padding: 12px 8px;
+            }
+            
+            .modern-categories-title,
+            .enhanced-loan-title,
+            .enhanced-recommendation-title,
+            .enhanced-testimonials-title {
+                font-size: 32px;
+            }
+            
+            .knowledge-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-brand {
+                flex-direction: column;
+                gap: 24px;
+            }
+            
+            .social-links {
+                align-items: flex-start;
+            }
+            
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+            
+            .product-main-image {
+                max-width: 300px;
+            }
+
+            .hero-section {
+                margin-top: 0;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .product-nav {
+                gap: 6px;
+            }
+            
+            .product-nav-item {
+                padding: 8px 6px;
+                min-width: 50px;
+            }
+            
+            .product-nav-item span {
+                font-size: 12px;
+            }
+            
+            .product-main-image {
+                max-width: 250px;
+            }
+
+            .credit-banner {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+
+            .credit-left {
+                flex-direction: column;
+            }
+
+            .check-button {
+                width: 100%;
+                justify-content: center;
+                margin-right: 0;
+            }
+            
+            .footer-grid {
+              grid-template-columns: 1fr; 
+              gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Navigation -->
+    <header class="header">
+        <nav class="nav-container">
+            <div class="logo">
+                <a href="#" class="logo">
+                  <img src="https://i.ibb.co/hxRF66C4/Gemini-Generated-Image-r5ibgzr5ibgzr5ib-removebg-preview.png" 
+                  alt="OneClickLoan Logo" 
+                  style="height:50px; width:auto; vertical-align:middle;">
+                </a>
+            </div>
+            
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="#" class="nav-link">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">Become DSA</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">Loans <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown">
+                        <div class="dropdown-item">
+                            <a href="#" class="dropdown-link">Personal Loan</a>
+                        </div>
+                        <div class="dropdown-item">
+                            <a href="#" class="dropdown-link">Business Loan</a>
+                        </div>
+                        <div class="dropdown-item">
+                            <a href="#" class="dropdown-link">Home Loan</a>
+                        </div>
+                        <div class="dropdown-item">
+                            <a href="#" class="dropdown-link">Credit Card</a>
+                        </div>
+                    </div>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">Investment <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown">
+                        <div class="dropdown-item">
+                            <a href="#" class="dropdown-link">Saving Account</a>
+                        </div>
+                        <div class="dropdown-item">
+                            <a href="#" class="dropdown-link">Mutual Funds</a>
+                        </div>
+                        <div class="dropdown-item">
+                            <a href="#" class="dropdown-link">Stock Trading</a>
+                        </div>
+                    </div>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">Insurance <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown">
+                        <div class="dropdown-item">
+                            <a href="#" class="dropdown-link">Health Insurance</a>
+                        </div>
+                        <div class="dropdown-item">
+                            <a href="#" class="dropdown-link">Motor Insurance</a>
+                        </div>
+                        <div class="dropdown-item">
+                            <a href="#" class="dropdown-link">Two Wheeler Insurance</a>
+                        </div>
+                    </div>
+                </li>
+                <li class="nav-item">
+                  <a href="#" class="nav-link">About Us <i class="fas fa-chevron-down"></i></a>
+                     <div class="dropdown">
+                        <div class="dropdown-item">
+                      <a href="#" class="dropdown-link">Our Story</a>
+                        </div>
+                      <div class="dropdown-item">
+                         <a href="#" target="_self" class="dropdown-link">Team</a>
+                      </div>
+                      <div class="dropdown-item">
+                        <a href="#" class="dropdown-link">Careers</a>
+                      </div>
+                      <div class="dropdown-item">
+                        <a href="#" target="_self" class="dropdown-link">Contact Us</a>
+                      </div>
+                    </div>
+                  </li>
+
+                <li class="nav-btn">
+                  <a href="#" 
+                    target="_self" style="display:inline-block; padding:12px 24px; background:linear-gradient(290deg, #f58220, #004b87); color:#fff; text-decoration:none; border-radius:6px; font-weight:600;">
+                    Log In
+                  </a>
+                </li>
+            </ul>
+            
+            <button class="hamburger">
+                <i class="fas fa-bars"></i>
+            </button>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero-section">
+            <div class="container">
+                <div class="hero-content">
+                    <h1 class="fade-in">Why compromise when you can have the best!</h1>
+                    <p class="fade-in delay-1">Choose Smart & Personalized financial solutions</p>
+                </div>
+                
+                <div id="product-nav" class="product-nav">
+                    <div class="product-nav-item active" data-product="personal-loan" data-link="#">
+                        <img src="https://i.ibb.co/BMVZM6Z/3d-render-hand-with-money-sprout-removebg-preview.png" alt="3d-render-hand-with-money-sprout-removebg-preview" style="width: 60px; height: 50px;">
+                        <span>Personal Loan</span>
+                    </div>
+                    <div class="product-nav-item" data-product="business-loan" data-link="#">
+                        <img src="https://i.ibb.co/B2WqQv97/3d-render-tax-payment-financial-business-concept-removebg-preview.png" alt="Business Loan" style="width: 60px; height: 50px;">
+                        <span>Business Loan</span>
+                    </div>
+                    <div class="product-nav-item" data-product="Home-loan" data-link="#">
+                        <img src="https://i.ibb.co/R4MJDmrW/home-removebg-preview.png" alt="Business Loan" style="width: 60px; height: 50px;">
+                        <span>Home Loan</span>
+                    </div>
+                    <div class="product-nav-item" data-product="health-insurance" data-link="#">
+                        <img src="https://i.ibb.co/vvR850JV/10352134-removebg-preview.png" alt="Health Insurance" style="width: 50px; height: 50px;">
+                        <span>Health Insurance</span>
+                    </div>
+                    <div class="product-nav-item" data-product="motor-insurance" data-link="#">
+                        <img src="https://i.ibb.co/FbNS3rf8/view-3d-car-with-simple-background-removebg-previews.png" alt="Motor Insurance" style="width: 100px; height: 50px;">
+                        <span>Motor Insurance</span>
+                    </div>
+                    <div class="product-nav-item" data-product="two-wheeler-insurance" data-link="#">
+                        <img src="https://i.ibb.co/Qv7Bq5fW/7466890-removebg-preview.png" alt="Bike Insurance" style="width: 70px; height: 50px;">          
+                        <span>Bike Insurance</span>
+                    </div>
+                    <div class="product-nav-item" data-product="credit-card" data-link="#">
+                        <img src="https://i.ibb.co/pBNwYwwT/6081563-removebg-preview-1.png" alt="Credit Card" style="width: 50px; height: 50px;">
+                        <span>Credit Card</span>
+                    </div>
+                    <div class="product-nav-item" data-product="saving-account" data-link="#">
+                        <img src="https://i.ibb.co/Y9YwStk/hand-putting-coin-pink-piggy-money-savings-concept-pink-background-3d-rendering-removebg-preview.png" alt="Saving Account" style="width: 80px; height: 50px;">
+                        <span>Saving Account</span>
+                    </div>
+                </div>
+
+                <div class="loan-section-hero">
+                    <div class="loan-content slide-in-left">
+                        <h2>Personal Loan</h2>
+                        <p>Explore loans designed for your needs, offering easy terms and the chance to improve your financial standing.</p>
+                        
+                        <div class="loan-buttons">
+                            <a href="#" class="btn-primary">Compare and Apply for a Personal Loan</a>
+                        </div>
+                    </div>
+                    
+                    <div class="loan-visual slide-in-right">
+                        <div class="product-image-container">
+                            <img src="https://i.ibb.co/BMVZM6Z/3d-render-hand-with-money-sprout-removebg-preview.png" 
+                                 alt="Personal Loan" 
+                                 class="product-main-image"
+                                 id="product-main-image">
+                        </div>
+                        <div class="decorative-stars">
+                            <div class="star">✦</div>
+                            <div class="star">✦</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="credit-banner">
+          <div class="credit-left">
+             <img src="https://i.ibb.co/ns68FkZt/Credit-Score-Meter-removebg-preview.png" alt="Credit-Score-Meter-removebg-preview" style="width: 100px; height: 60px; margin-left: 50px;">
+            <span>
+               Checking your   <span class="highlight"> Credit score </span>   is easier than cooking Maggi!
+            </span>
+          </div>
+           <a href="#" class="check-button">
+            Check Now →
+           </a>
+        </div>
+
+        <!-- NEW: Modern Categories Section -->
+        <section class="modern-categories">
+            <div class="container">
+                <h2 class="modern-categories-title fade-in">Our Financial Solutions</h2>
+                <div class="modern-categories-grid">
+                    <div class="modern-category-card fade-in">
+                        <div class="modern-category-icon">
+                            <i class="fas fa-credit-card"></i>
+                        </div>
+                        <h3>Credit Cards</h3>
+                        <p>Get the best credit cards with amazing rewards, cashback offers, and travel benefits tailored to your spending habits.</p>
+                        <a href="#" class="modern-category-link">
+                            Explore Cards <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                    
+                    <div class="modern-category-card fade-in delay-1">
+                        <div class="modern-category-icon">
+                            <i class="fas fa-university"></i>
+                        </div>
+                        <h3>Bank Accounts</h3>
+                        <p>Open zero-balance savings accounts with premium features, high interest rates, and seamless digital banking experience.</p>
+                        <a href="#" class="modern-category-link">
+                            Open Account <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                    
+                    <div class="modern-category-card fade-in delay-2">
+                        <div class="modern-category-icon">
+                            <i class="fas fa-hand-holding-usd"></i>
+                        </div>
+                        <h3>Personal Loans</h3>
+                        <p>Quick and easy personal loans with minimal documentation, competitive interest rates, and flexible repayment options.</p>
+                        <a href="#" class="modern-category-link">
+                            Apply Now <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- NEW: Enhanced Loan Options Section -->
+        <section class="enhanced-loan-options">
+            <div class="container">
+                <h2 class="enhanced-loan-title fade-in">Smart Loan Solutions</h2>
+                <div class="enhanced-loan-grid">
+                    <div class="enhanced-loan-card fade-in">
+                        <div class="enhanced-loan-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <h3>Digital Loan</h3>
+                        <p>Apply for loans completely online with our digital platform. Fast approval, minimal documentation, and instant disbursal.</p>
+                        <a href="#" class="enhanced-loan-btn">Apply Now</a>
+                    </div>
+                    
+                    <div class="enhanced-loan-card fade-in delay-1">
+                        <div class="enhanced-loan-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <h3>Instant Loan</h3>
+                        <p>Get instant approval on your loan applications with our streamlined process. Funds transferred directly to your account.</p>
+                        <a href="#" class="enhanced-loan-btn">Get Instant Loan</a>
+                    </div>
+                    
+                    <div class="enhanced-loan-card fade-in delay-2">
+                        <div class="enhanced-loan-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3>Secured Loan</h3>
+                        <p>Lower interest rates with collateral-backed loans. Perfect for larger amounts with flexible repayment tenure.</p>
+                        <a href="#" class="enhanced-loan-btn">Learn More</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- NEW: Enhanced Recommendation Section -->
+        <section class="enhanced-recommendation">
+            <div class="container">
+                <h2 class="enhanced-recommendation-title fade-in">Get Personalized Recommendations</h2>
+                <div class="enhanced-steps-container">
+                    <div class="enhanced-step fade-in">
+                        <div class="enhanced-step-number">01</div>
+                        <div class="enhanced-step-content">
+                            <h3>Share Your Details</h3>
+                            <p>Tell us about your financial needs, credit score, and preferences in our simple form.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="enhanced-step fade-in delay-1">
+                        <div class="enhanced-step-number">02</div>
+                        <div class="enhanced-step-content">
+                            <h3>Smart Algorithm Processing</h3>
+                            <p>Our AI-powered system analyzes hundreds of options to find the perfect match for you.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="enhanced-step fade-in delay-2">
+                        <div class="enhanced-step-number">03</div>
+                        <div class="enhanced-step-content">
+                            <h3>Get Best Recommendations</h3>
+                            <p>Receive personalized product suggestions with detailed comparisons and benefits.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <a href="#product-nav" class="enhanced-recommendation-btn">Start Your Journey →</a>
+            </div>
+        </section>
+
+        <!-- NEW: Enhanced Testimonials Section -->
+        <section class="enhanced-testimonials">
+            <div class="container">
+                <h2 class="enhanced-testimonials-title fade-in">What Our Customers Say</h2>
+                <div class="enhanced-testimonials-grid">
+                    <div class="enhanced-testimonial-card fade-in">
+                        <p class="enhanced-testimonial-text">
+                            "My experience with Kredify while applying for a cashback credit card was fantastic. The platform made the entire process simple and efficient."
+                        </p>
+                        <div class="enhanced-testimonial-author">
+                            <div class="enhanced-author-avatar">
+                                <img src="https://i.ibb.co/wNR63nC9/6-removebg-preview.png" alt="6-removebg-preview">
+                            </div>
+                            <div class="enhanced-author-info">
+                                <h4>Vikash</h4>
+                                <p>Credit Card User</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="enhanced-testimonial-card fade-in delay-1">
+                        <p class="enhanced-testimonial-text">
+                            "I recently applied for a credit card through Kredify, and the ease of the process amazed me. The platform guided me smoothly through every step."
+                        </p>
+                        <div class="enhanced-testimonial-author">
+                            <div class="enhanced-author-avatar">
+                                <img src="https://i.ibb.co/CpHc1cw1/img-2-fintofy.png" alt="img-2-fintofy">
+                            </div>
+                            <div class="enhanced-author-info">
+                                <h4>Amit</h4>
+                                <p>Personal Loan User</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="enhanced-testimonial-card fade-in delay-2">
+                        <p class="enhanced-testimonial-text">
+                            "I was searching for a personal loan and stumbled upon Kredify. Within minutes, I found the right lender and completed my application without any hassle."
+                        </p>
+                        <div class="enhanced-testimonial-author">
+                            <div class="enhanced-author-avatar">
+                                <img src="https://i.ibb.co/6JZvxYPK/img3-fintofy.png" alt="img3-fintofy">                            
+                            </div>
+                            <div class="enhanced-author-info">
+                                <h4>Rohit</h4>
+                                <p>Business Loan User</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="enhanced-testimonial-card fade-in delay-3">
+                        <p class="enhanced-testimonial-text">
+                            "Applying for a business loan through Kredify was surprisingly quick and stress-free. The platform's clear guidance gave me full confidence."
+                        </p>
+                        <div class="enhanced-testimonial-author">
+                            <div class="enhanced-author-avatar">
+                                <img src="https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=100&h=100&fit=crop&crop=face" alt="Neha">
+                            </div>
+                            <div class="enhanced-author-info">
+                                <h4>Neha</h4>
+                                <p>Home Loan User</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="knowledge-section">
+            <div class="container">
+                <div class="knowledge-header">
+                    <h2 class="fade-in">Knowledge Base</h2>
+                    <a href="#" class="more-blogs">More Blogs ></a>
+                </div>
+                
+                <div class="knowledge-content">
+                    <div class="knowledge-featured fade-in">
+                        <div class="knowledge-visual">
+                            <h3 class="knowledge-title">Best Earning App In India</h3>
+                            <div class="phone-mockup">
+                                <div class="phone-screen">
+                                    <div class="phone-rupee-symbol">₹</div>
+                                    <div class="coins">
+                                        <div class="coin">₹</div>
+                                        <div class="coin">₹</div>
+                                        <div class="coin">₹</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="knowledge-subtitle">
+                            <p>Best Earning App Without Investment For Students in 2025</p>
+                            <a href="https://play.google.com/store/apps/details?id=com.flutterflow.Earny&hl=en_IN" class="download-app-btn">Download App Now</a>
+                            <div class="article-meta">
+                                <span class="author">Surbhi Bapna</span>
+                                <span class="date">5 Mar 2025</span>
+                                <span class="read-time">5 min read</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="knowledge-list">
+                        <div class="knowledge-item fade-in">
+                            <h4>Best Earning Website in India 2025 - Check Quick Details Here</h4>
+                            <div class="article-meta">
+                                <span class="author">Surabhi</span>
+                                <span class="date">5 Mar 2025</span>
+                                <span class="read-time">7 min read</span>
+                            </div>
+                        </div>
+                        
+                        <div class="knowledge-item fade-in delay-1">
+                            <h4>Best Trading Account in India: A Comprehensive Guide</h4>
+                            <div class="article-meta">
+                                <span class="author">Puneet</span>
+                                <span class="date">21 Feb 2025</span>
+                                <span class="read-time">4 min read</span>
+                            </div>
+                        </div>
+                        
+                        <div class="knowledge-item fade-in delay-2">
+                            <h4>8th Pay Commission 2025 Date: Latest News, Update & Date</h4>
+                            
+                        </div>
+                        
+                        <div class="knowledge-item fade-in delay-3">
+                            <h4>Banglarbhumi.gov.in 2025 - Check Khatian & Plot Information</h4>
+                            <div class="article-meta">
+                                <span class="author">Surabhi</span>
+                                <span class="date">2 Jan 2025</span>
+                                <span class="read-time">7 min read</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="emi-calculator-section">
+            <div class="container">
+                <h2 class="section-title fade-in">Loan EMI Calculator</h2>
+                <div class="emi-calculator-container">
+                    <div class="emi-calculator-form fade-in">
+                        <h3>Calculate Your EMI</h3>
+                        <form id="emi-calculator">
+                            <div class="form-group">
+                                <label for="loan-amount">Loan Amount (₹)</label>
+                                <input type="range" id="loan-amount" class="range-slider" min="10000" max="5000000" step="10000" value="500000">
+                                <input type="number" id="loan-amount-input" class="form-control" min="10000" max="5000000" step="10000" value="500000">
+                            </div>
+                            <div class="form-group">
+                                <label for="interest-rate">Interest Rate (% p.a.)</label>
+                                <input type="range" id="interest-rate" class="range-slider" min="1" max="30" step="0.1" value="10.5">
+                                <input type="number" id="interest-rate-input" class="form-control" min="1" max="30" step="0.1" value="10.5">
+                            </div>
+                            <div class="form-group">
+                                <label for="loan-tenure">Loan Tenure (Years)</label>
+                                <input type="range" id="loan-tenure" class="range-slider" min="1" max="30" step="1" value="5">
+                                <input type="number" id="loan-tenure-input" class="form-control" min="1" max="30" step="1" value="5">
+                            </div>
+                            <button type="button" class="calculate-btn" id="calculate-emi">Calculate EMI</button>
+                        </form>
+                    </div>
+                    <div class="emi-result fade-in delay-1">
+                        <h3>Your EMI Details</h3>
+                        <div class="result-item">
+                            <span class="result-label">Monthly EMI</span>
+                            <span class="result-value emi" id="emi-value">₹10,747</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Total Interest</span>
+                            <span class="result-value" id="total-interest">₹1,44,798</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Total Payment</span>
+                            <span class="result-value" id="total-payment">₹6,44,798</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Loan Amount</span>
+                            <span class="result-value" id="principal-amount">₹5,00,000</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-wave">
+            <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" class="shape-fill"></path>
+            </svg>
+        </div>
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <div class="footer-logo-wrapper">
+                    <img src="https://i.ibb.co/hxRF66C4/Gemini-Generated-Image-r5ibgzr5ibgzr5ib-removebg-preview.png" alt="OneClickLoan Logo" class="footer-logo-img">
+                    <span class="footer-logo-text">Kredify</span>
+                </div>
+                <p class="footer-description">Smart financial solutions for the modern world. Secure, reliable, and always evolving.</p>
+                <div class="social-links">
+                    <span class="follow-text">FOLLOW US</span>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon floating" style="animation-delay: 0s;">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="social-icon floating" style="animation-delay: 0.2s;">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="social-icon floating" style="animation-delay: 0.4s;">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="social-icon floating" style="animation-delay: 0.6s;">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="social-icon floating" style="animation-delay: 0.8s;">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-grid">
+                <div class="footer-column fade-in">
+                    <h3>Products</h3>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Personal Loan</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Business Loan</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Home Loan</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Health Insurance</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Motor Insurance</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Two Wheeler Insurance</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Credit Card</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Saving Account</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column fade-in delay-1">
+                    <h3>Tools</h3>
+                    <ul>
+                        <li><a href="#emi-calculator"><i class="fas fa-chevron-right"></i> EMI Calculator</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Credit Score</a></li>
+                        <li><a href="#emi-calculator"><i class="fas fa-chevron-right"></i> Loan Calculator</a></li>
+                        <li><a href="#emi-calculator"><i class="fas fa-chevron-right"></i> SIP Calculator</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column fade-in delay-2">
+                    <h3>Resources</h3>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Check eligibility</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Blogs</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Videos</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Credit Cards</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column fade-in delay-3">
+                    <h3>Company</h3>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> About OneClickLoan</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Contact Us</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Career</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Privacy & Policy</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Refund & Cancellation Policy</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Terms & Use</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Disclaimer</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Partners</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="footer-legal">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Cookie Policy</a>
+                </div>
+                <div class="footer-copyright">
+                    &copy; 2023 OneClickLoan. All rights reserved.
+                </div>
+            </div>
+            
+            <div class="footer-disclaimer">
+                <h4>Disclaimer:</h4>
+                <p>All data and information presented on this platform is taken from reputable and official websites, recognized news outlets, and other trusted sources. While we strive for accuracy, OneClickLoan cannot guarantee the complete correctness of every detail shared. Users are urged to meticulously review terms, conditions, and descriptions related to any product or service mentioned on our website or as advised by our advisors. OneClickLoan shall not bear responsibility for any discrepancies, financial setbacks, or other issues arising from the use of information provided on this platform.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Navigation
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+        const navItems = document.querySelectorAll('.nav-item');
+
+        hamburger.addEventListener('click', (e) => {
+            e.stopPropagation(); 
+            navMenu.classList.toggle('active');
+            hamburger.innerHTML = navMenu.classList.contains('active') ? 
+                '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+        });
+
+        navItems.forEach(item => {
+            if (item.querySelector('.dropdown')) {
+                const navLink = item.querySelector('.nav-link');
+                
+                navLink.addEventListener('click', (e) => {
+                    if (window.innerWidth <= 1024) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        item.classList.toggle('active');
+                    }
+                });
+            }
+        });
+
+        // Close menu when clicking outside on mobile
+        document.addEventListener('click', (e) => {
+            if (window.innerWidth <= 1024 && navMenu.classList.contains('active')) {
+                if (!e.target.closest('.nav-menu') && !e.target.closest('.hamburger')) {
+                    navMenu.classList.remove('active');
+                    hamburger.innerHTML = '<i class="fas fa-bars"></i>';
+                    
+                    // Also close any open dropdowns
+                    navItems.forEach(item => {
+                        item.classList.remove('active');
+                    });
+                }
+            }
+        });
+
+        // Product data with descriptions and images
+        const productData = {
+            'personal-loan': {
+                description: 'Explore loans designed for your needs, offering easy terms and the chance to improve your financial standing.',
+                image: 'https://i.ibb.co/BMVZM6Z/3d-render-hand-with-money-sprout-removebg-preview.png',
+                link: '#'
+            },
+            'business-loan': {
+                description: 'Get funding for your business with competitive rates and flexible repayment options to help your business grow.',
+                image: 'https://i.ibb.co/B2WqQv97/3d-render-tax-payment-financial-business-concept-removebg-preview.png',
+                link: '#'
+            },
+            'home-loan': {
+                description: 'Turn your dream home into reality with an easy and affordable home loan – flexible EMIs, low interest rates, and quick approval.',
+                image: 'https://i.ibb.co/R4MJDmrW/home-removebg-preview.png',
+                link: '#'
+            },
+            'health-insurance': {
+                description: 'Protect yourself and your family with comprehensive health insurance coverage at affordable rates.',
+                image: 'https://i.ibb.co/vvR850JV/10352134-removebg-preview.png',
+                link: '#'
+            },
+            'motor-insurance': {
+                description: 'Secure your vehicle with our motor insurance plans that offer complete protection on the road.',
+                image: 'https://i.ibb.co/FbNS3rf8/view-3d-car-with-simple-background-removebg-preview.png',
+                link: '#'
+            },
+            'two-wheeler-insurance': {
+                description: 'Comprehensive insurance coverage for your two-wheeler with quick claim settlement.',
+                image: 'https://i.ibb.co/Qv7Bq5fW/7466890-removebg-preview.png',
+                link: '#'
+            },
+            'credit-card': {
+                description: 'Choose from our range of credit cards with exciting rewards, cashback, and travel benefits.',
+                image: 'https://i.ibb.co/pBNwYwwT/6081563-removebg-preview-1.png',
+                link: '#'
+            },
+            'saving-account': {
+                description: 'Open a savings account with attractive interest rates and convenient banking features.',
+                image: 'https://i.ibb.co/Y9YwStk/hand-putting-coin-pink-piggy-money-savings-concept-pink-background-3d-rendering-removebg-preview.png',
+                link: '#'
+            }
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Product navigation functionality
+            const productNavItems = document.querySelectorAll('.product-nav-item');
+            const primaryBtn = document.querySelector('.btn-primary');
+            const loanTitle = document.querySelector('.loan-content h2');
+            const loanDescription = document.querySelector('.loan-content p');
+            const productImage = document.getElementById('product-main-image');
+            
+            // Initialize with first product (Personal Loan)
+            updateProductDisplay(
+                productNavItems[0].querySelector('span').textContent,
+                productData['personal-loan'].image,
+                productNavItems[0].getAttribute('data-link'),
+                productData['personal-loan'].description
+            );
+            
+            // Handle product item clicks
+            productNavItems.forEach(item => {
+                item.addEventListener('click', () => {
+                    // Remove active class from all items
+                    productNavItems.forEach(navItem => navItem.classList.remove('active'));
+                    
+                    // Add active class to clicked item
+                    item.classList.add('active');
+                    
+                    // Get product data
+                    const productName = item.querySelector('span').textContent;
+                    const productLink = item.getAttribute('data-link');
+                    const productId = item.getAttribute('data-product').toLowerCase().replace(' ', '-');
+                    
+                    // Find matching product (case-insensitive and handles spaces/dashes)
+                    const matchingProductKey = Object.keys(productData).find(key => 
+                        key.toLowerCase() === productId
+                    );
+                    
+                    // Use matching product or fallback to personal loan
+                    const selectedProduct = matchingProductKey ? productData[matchingProductKey] : productData['personal-loan'];
+                    
+                    // Update display
+                    updateProductDisplay(productName, selectedProduct.image, productLink, selectedProduct.description);
+                });
+            });
+            
+            // Function to update product display
+            function updateProductDisplay(name, image, link, description) {
+                // Update heading
+                loanTitle.textContent = name;
+                
+                // Update description
+                loanDescription.textContent = description;
+                
+                // Update image with fade effect
+                productImage.style.opacity = 0;
+                setTimeout(() => {
+                    productImage.src = image;
+                    productImage.alt = name;
+                    productImage.style.opacity = 1;
+                }, 300);
+                
+                // Update primary button
+                primaryBtn.textContent = `Compare and Apply for ${name}`;
+                primaryBtn.href = link;
+            }
+
+            // Intersection Observer for animations
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, observerOptions);
+
+            // Add animation classes and observe elements
+            function initAnimations() {
+                // Hero elements
+                document.querySelectorAll('.fade-in, .slide-in-left, .slide-in-right').forEach(element => {
+                    observer.observe(element);
+                });
+                
+                // Modern category cards
+                document.querySelectorAll('.modern-category-card').forEach((card, index) => {
+                    card.classList.add('fade-in');
+                    card.style.transitionDelay = `${index * 0.2}s`;
+                    observer.observe(card);
+                });
+                
+                // Enhanced loan cards
+                document.querySelectorAll('.enhanced-loan-card').forEach((card, index) => {
+                    card.classList.add('fade-in');
+                    card.style.transitionDelay = `${index * 0.2}s`;
+                    observer.observe(card);
+                });
+                
+                // Enhanced steps
+                document.querySelectorAll('.enhanced-step').forEach((step, index) => {
+                    step.classList.add('fade-in');
+                    step.style.transitionDelay = `${index * 0.3}s`;
+                    observer.observe(step);
+                });
+                
+                // Enhanced testimonial cards
+                document.querySelectorAll('.enhanced-testimonial-card').forEach((card, index) => {
+                    card.classList.add('fade-in');
+                    card.style.transitionDelay = `${index * 0.2}s`;
+                    observer.observe(card);
+                });
+                
+                // Knowledge items
+                document.querySelectorAll('.knowledge-item').forEach((item, index) => {
+                    item.classList.add('fade-in');
+                    item.style.transitionDelay = `${index * 0.2}s`;
+                    observer.observe(item);
+                });
+                
+                // Footer columns
+                document.querySelectorAll('.footer-column').forEach((column, index) => {
+                    column.classList.add('fade-in');
+                    column.style.transitionDelay = `${index * 0.2}s`;
+                    observer.observe(column);
+                });
+            }
+
+            // Initial check
+            initAnimations();
+
+            // EMI Calculator functionality
+            const loanAmountSlider = document.getElementById('loan-amount');
+            const loanAmountInput = document.getElementById('loan-amount-input');
+            const interestRateSlider = document.getElementById('interest-rate');
+            const interestRateInput = document.getElementById('interest-rate-input');
+            const loanTenureSlider = document.getElementById('loan-tenure');
+            const loanTenureInput = document.getElementById('loan-tenure-input');
+            const calculateBtn = document.getElementById('calculate-emi');
+            const emiValue = document.getElementById('emi-value');
+            const totalInterest = document.getElementById('total-interest');
+            const totalPayment = document.getElementById('total-payment');
+            const principalAmount = document.getElementById('principal-amount');
+
+            // Sync sliders and inputs
+            loanAmountSlider.addEventListener('input', () => {
+                loanAmountInput.value = loanAmountSlider.value;
+                calculateEMI();
+            });
+
+            loanAmountInput.addEventListener('input', () => {
+                loanAmountSlider.value = loanAmountInput.value;
+                calculateEMI();
+            });
+
+            interestRateSlider.addEventListener('input', () => {
+                interestRateInput.value = interestRateSlider.value;
+                calculateEMI();
+            });
+
+            interestRateInput.addEventListener('input', () => {
+                interestRateSlider.value = interestRateInput.value;
+                calculateEMI();
+            });
+
+            loanTenureSlider.addEventListener('input', () => {
+                loanTenureInput.value = loanTenureSlider.value;
+                calculateEMI();
+            });
+
+            loanTenureInput.addEventListener('input', () => {
+                loanTenureSlider.value = loanTenureInput.value;
+                calculateEMI();
+            });
+
+            calculateBtn.addEventListener('click', calculateEMI);
+
+            // Format currency
+            function formatCurrency(amount) {
+                return new Intl.NumberFormat('en-IN', {
+                    style: 'currency',
+                    currency: 'INR',
+                    maximumFractionDigits: 0
+                }).format(amount);
+            }
+
+            // Calculate EMI function
+            function calculateEMI() {
+                const principal = parseFloat(loanAmountInput.value);
+                const rate = parseFloat(interestRateInput.value) / 12 / 100;
+                const time = parseFloat(loanTenureInput.value) * 12;
+                
+                const emi = principal * rate * Math.pow(1 + rate, time) / (Math.pow(1 + rate, time) - 1);
+                const total = emi * time;
+                const interest = total - principal;
+                
+                emiValue.textContent = formatCurrency(emi);
+                totalInterest.textContent = formatCurrency(interest);
+                totalPayment.textContent = formatCurrency(total);
+                principalAmount.textContent = formatCurrency(principal);
+            }
+
+            // Initial calculation
+            calculateEMI();
+
+            // CTA buttons functionality
+            const ctaButtons = document.querySelectorAll('.btn-primary, .btn-secondary, .get-started-btn');
+
+            ctaButtons.forEach(button => {
+                button.addEventListener('click', (e) => {
+                    // Allow default behavior for buttons with href
+                    if (button.getAttribute('href')) {
+                        return;
+                    }
+                    e.preventDefault();
+                    console.log('CTA clicked:', button.textContent);
+                    alert(`${button.textContent} - This would redirect to the appropriate page`);
+                });
+            });
+
+            // Footer links functionality
+            document.querySelectorAll('.footer-column a').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    if (link.href.includes('oneclickloan.in')) {
+                        // Allow default behavior for external links
+                        return;
+                    }
+                    e.preventDefault();
+                    console.log('Navigate to:', link.textContent);
+                    alert(`Navigating to: ${link.textContent}`);
+                });
+            });
+
+            // Social media links
+            document.querySelectorAll('.social-icon').forEach(icon => {
+                icon.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    console.log('Social media clicked');
+                    alert('This would open the respective social media page');
+                });
+            });
+
+            // Knowledge base items interaction
+            document.querySelectorAll('.knowledge-item').forEach(item => {
+                item.addEventListener('click', () => {
+                    const title = item.querySelector('h4').textContent;
+                    console.log('Article clicked:', title);
+                    alert(`Opening article: ${title}`);
+                });
+                
+                // Add cursor pointer
+                item.style.cursor = 'pointer';
+            });
+
+            const moreBlogsLink = document.querySelector('.more-blogs');
+              
+            moreBlogsLink.addEventListener('click', (e) => {
+                e.preventDefault();
+                window.location.href = '#';
+            });
+
+            // Enhanced testimonial cards interaction
+            document.querySelectorAll('.enhanced-testimonial-card').forEach(card => {
+                card.addEventListener('mouseenter', () => {
+                    card.style.transform = 'translateY(-10px)';
+                    card.style.boxShadow = '0 20px 40px rgba(0, 0, 0, 0.15)';
+                });
+                
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = 'translateY(0)';
+                    card.style.boxShadow = '0 10px 30px rgba(0, 0, 0, 0.08)';
+                });
+            });
+
+            window.addEventListener('resize', () => {
+                if (window.innerWidth > 1024 && navMenu.classList.contains('active')) {
+                    navMenu.classList.remove('active');
+                    hamburger.innerHTML = '<i class="fas fa-bars"></i>';
+                    
+                    // Also close any open dropdowns
+                    navItems.forEach(item => {
+                        item.classList.remove('active');
+                    });
+                }
+            });
+
+            // Add loading animation
+            window.addEventListener('load', () => {
+                document.body.style.opacity = '0';
+                document.body.style.transition = 'opacity 0.5s ease';
+                setTimeout(() => {
+                    document.body.style.opacity = '1';
+                }, 100);
+            });
+
+            console.log('OneClickLoan website loaded successfully!');
+        });
+    </script>
+</body>
+</html>

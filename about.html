@@ -1,0 +1,1526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - OneClickLoan</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        .header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            list-style: none;
+        }
+
+        .nav-item {
+            position: relative;
+            margin: 0 15px;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            padding: 25px 0;
+            display: flex;
+            align-items: center;
+            transition: color 0.3s;
+        }
+
+        .nav-link:hover {
+            color: #4e25c9;
+        }
+
+        .nav-link i {
+            margin-left: 5px;
+            font-size: 12px;
+        }
+
+        .dropdown {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 200px;
+            background: white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+            z-index: 100;
+        }
+
+        .nav-item:hover .dropdown {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-item {
+            padding: 12px 20px;
+            border-bottom: 1px solid #f1f1f1;
+        }
+
+        .dropdown-item:last-child {
+            border-bottom: none;
+        }
+
+        .dropdown-link {
+            text-decoration: none;
+            color: #333;
+            display: block;
+            transition: color 0.3s;
+        }
+
+        .dropdown-link:hover {
+            color: #4e25c9;
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: #333;
+            z-index: 1001;
+        }
+
+        @media (max-width: 1024px) {
+            .hamburger {
+                display: block;
+            }
+
+            .nav-menu {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background: white;
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 20px;
+                transition: left 0.3s ease;
+                overflow-y: auto;
+                z-index: 999;
+            }
+
+            .nav-menu.active {
+                left: 0;
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            }
+
+            .nav-item {
+                width: 100%;
+                margin: 0;
+                border-bottom: 1px solid #f1f1f1;
+            }
+
+            .nav-link {
+                padding: 15px 0;
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .dropdown {
+                 position: static;
+                 width: 100%;
+                 box-shadow: none;
+                 opacity: 1;
+                 visibility: visible;
+                 transform: none;
+                 max-height: 0;
+                 overflow: hidden;
+                 transition: max-height 0.3s ease;
+                 margin-left: 15px;
+              }
+
+            .nav-btn {
+              display: none;
+            }
+            .nav-item.active .dropdown {
+                max-height: 500px;
+            }
+
+            .dropdown-item {
+                padding-left: 30px;
+            }
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Animation Classes */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .slide-in-left {
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: all 0.6s ease;
+        }
+
+        .slide-in-left.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .slide-in-right {
+            opacity: 0;
+            transform: translateX(50px);
+            transition: all 0.6s ease;
+        }
+
+        .slide-in-right.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .delay-1 {
+            transition-delay: 0.2s;
+        }
+
+        .delay-2 {
+            transition-delay: 0.4s;
+        }
+
+        .delay-3 {
+            transition-delay: 0.6s;
+        }
+
+        /* Hero Section */
+        .about-hero {
+            background: linear-gradient(135deg, #ff7a00, #007bff);
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" opacity="0.05"><polygon fill="%23ffffff" points="0,1000 1000,0 1000,1000"/></svg>');
+            background-size: cover;
+        }
+
+        .about-hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .about-hero h1 {
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .about-hero p {
+            font-size: 20px;
+            max-width: 700px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+
+        /* Our Story Section */
+        .our-story {
+            padding: 100px 0;
+            background: white;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 42px;
+            font-weight: 800;
+            margin-bottom: 60px;
+            background: linear-gradient(135deg, #4e25c9, #F19744);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, #4e25c9, #F19744);
+            border-radius: 2px;
+        }
+
+        .story-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .story-text h3 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #1a1a1a;
+        }
+
+        .story-text p {
+            color: #6b7280;
+            margin-bottom: 25px;
+            line-height: 1.7;
+        }
+
+        .story-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 30px 20px;
+            background: #f8fafc;
+            border-radius: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-number {
+            font-size: 42px;
+            font-weight: 800;
+            color: #4e25c9;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            color: #6b7280;
+            font-weight: 600;
+        }
+
+        .story-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .story-image {
+            max-width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Mission & Vision Section */
+        .mission-vision {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+        }
+
+        .mission-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+        }
+
+        .mission-card {
+            background: white;
+            border-radius: 20px;
+            padding: 50px 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mission-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(135deg, #4e25c9, #F19744);
+        }
+
+        .mission-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .mission-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, #4e25c9, #F19744);
+            color: white;
+            font-size: 32px;
+        }
+
+        .mission-card h3 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #1a1a1a;
+        }
+
+        .mission-card p {
+            color: #6b7280;
+            line-height: 1.7;
+        }
+
+        /* Values Section */
+        .our-values {
+            padding: 100px 0;
+            background: white;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .value-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s ease;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .value-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .value-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            background: linear-gradient(135deg, #4e25c9, #F19744);
+            color: white;
+            font-size: 28px;
+        }
+
+        .value-card h3 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #1a1a1a;
+        }
+
+        .value-card p {
+            color: #6b7280;
+            line-height: 1.6;
+        }
+
+        /* Team Section */
+        .our-team {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+        }
+
+        .team-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s ease;
+            text-align: center;
+        }
+
+        .team-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .team-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .team-info {
+            padding: 30px 20px;
+        }
+
+        .team-name {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 5px;
+            color: #1a1a1a;
+        }
+
+        .team-role {
+            color: #4e25c9;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .team-desc {
+            color: #6b7280;
+            line-height: 1.6;
+        }
+
+        /* CTA Section */
+        .about-cta {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #4e25c9, #F19744);
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-cta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" opacity="0.05"><polygon fill="%23ffffff" points="0,1000 1000,0 1000,1000"/></svg>');
+            background-size: cover;
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-content h2 {
+            font-size: 42px;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .cta-content p {
+            font-size: 20px;
+            max-width: 600px;
+            margin: 0 auto 40px;
+            opacity: 0.9;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: white;
+            color: #4e25c9;
+            border: none;
+            padding: 16px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 16px;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary:hover {
+            background: #f8fafc;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+            padding: 16px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 16px;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: #4e25c9;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Enhanced Footer Styles */
+        .footer {
+            background: linear-gradient(135deg, #0c1a3b 0%, #1f2937 100%);
+            color: white;
+            padding: 3rem 0 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(135deg, #f19744 0%, #4e25c9 100%);
+        }
+
+        .footer-wave {
+            position: absolute;
+            top: -2px;
+            left: 0;
+            width: 100%;
+            overflow: hidden;
+            line-height: 0;
+        }
+
+        .footer-wave svg {
+            position: relative;
+            display: block;
+            width: calc(100% + 1.3px);
+            height: 50px;
+        }
+
+        .footer-wave .shape-fill {
+            fill: #0c1a3b;
+        }
+
+        .footer-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-brand {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            margin-bottom: 2rem;
+        }
+
+        .footer-logo-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-logo-img {
+            height: 50px;
+        }
+
+        .footer-logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #f19744 0%, #4e25c9 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .footer-description {
+            color: #d1d5db;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+            max-width: 300px;
+        }
+
+        .social-links {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .follow-text {
+            font-weight: 600;
+            color: #d1d5db;
+            font-size: 0.9rem;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .social-icon::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 100%;
+            background: linear-gradient(135deg, #f19744 0%, #4e25c9 100%);
+            transition: width 0.3s ease;
+            z-index: -1;
+        }
+
+        .social-icon:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(78, 37, 201, 0.4);
+        }
+
+        .social-icon:hover::before {
+            width: 100%;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-column h3 {
+            font-weight: 600;
+            margin-bottom: 1rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 30px;
+            height: 2px;
+            background: linear-gradient(135deg, #f19744 0%, #4e25c9 100%);
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column li {
+            margin-bottom: 0.5rem;
+            transform: translateX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .footer-column li:hover {
+            transform: translateX(5px);
+        }
+
+        .footer-column a {
+            color: #d1d5db;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-column a:hover {
+            color: #f19744;
+        }
+
+        .footer-column a i {
+            font-size: 0.8rem;
+            transition: transform 0.3s ease;
+        }
+
+        .footer-column a:hover i {
+            transform: translateX(3px);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .footer-legal {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .footer-legal a {
+            color: #d1d5db;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .footer-legal a:hover {
+            color: #f19744;
+        }
+
+        .footer-copyright {
+            color: #9ca3af;
+            font-size: 0.9rem;
+            text-align: center;
+        }
+
+        .footer-disclaimer {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+        }
+
+        .footer-disclaimer h4 {
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #f19744;
+        }
+
+        .footer-disclaimer p {
+            color: #d1d5db;
+            font-size: 0.85rem;
+            line-height: 1.5;
+        }
+
+        /* Floating Elements Animation */
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+            0% { transform: translate(0, 0px); }
+            50% { transform: translate(0, 10px); }
+            100% { transform: translate(0, -0px); }
+        }
+
+        /* Page Load Animation */
+        @keyframes pageLoad {
+            0% { opacity: 0; transform: translateY(20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .page-load {
+            animation: pageLoad 0.8s ease-out forwards;
+        }
+
+        /* Responsive Styles */
+        @media (min-width: 768px) {
+            .footer-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .footer-brand {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+            }
+
+            .social-links {
+                flex-direction: row;
+                align-items: center;
+            }
+
+            .footer-bottom {
+                flex-direction: row;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .footer-grid {
+                grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .story-content,
+            .mission-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 16px;
+            }
+            
+            .about-hero h1 {
+                font-size: 36px;
+            }
+            
+            .about-hero p {
+                font-size: 18px;
+            }
+            
+            .section-title {
+                font-size: 32px;
+            }
+            
+            .story-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .values-grid,
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .footer-brand {
+                flex-direction: column;
+                gap: 24px;
+            }
+            
+            .social-links {
+                align-items: flex-start;
+            }
+            
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+            
+            /* Mobile-specific fixes for Transforming Financial Services */
+            .story-text h3 {
+                font-size: 26px;
+                text-align: center;
+            }
+            
+            .story-text p {
+                text-align: justify;
+            }
+            
+            /* Mobile-specific fixes for Mission & Vision */
+            .mission-card {
+                padding: 30px 20px;
+                text-align: center;
+            }
+            
+            .mission-icon {
+                margin: 0 auto 25px;
+            }
+            
+            /* Mobile-specific fixes for Leadership */
+            .team-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            .team-card {
+                max-width: 350px;
+                margin: 0 auto;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .about-hero h1 {
+                font-size: 28px;
+            }
+            
+            .about-hero p {
+                font-size: 16px;
+            }
+            
+            .section-title {
+                font-size: 28px;
+            }
+            
+            .stat-number {
+                font-size: 32px;
+            }
+            
+            .mission-card {
+                padding: 25px 15px;
+            }
+            
+            .footer-grid {
+              grid-template-columns: 1fr; 
+              gap: 15px;
+            }
+            
+            .story-text h3 {
+                font-size: 24px;
+            }
+            
+            .mission-card h3 {
+                font-size: 24px;
+            }
+            
+            .team-name {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Navigation -->
+    <header class="header">
+        <nav class="nav-container">
+            <div class="logo">
+                <a href="#" class="logo">
+                  <img src="https://i.ibb.co/hxRF66C4/Gemini-Generated-Image-r5ibgzr5ibgzr5ib-removebg-preview.png" 
+                  alt="OneClickLoan Logo" 
+                  style="height:50px; width:auto; vertical-align:middle;">
+                </a>
+            </div>
+            
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="#" class="nav-link">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">Become DSA</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">Loans <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown">
+                        <div class="dropdown-item">
+                            <a href="#" class="dropdown-link">Personal Loan</a>
+                        </div>
+                        <div class="dropdown-item">
+                            <a href="#" class="dropdown-link">Business Loan</a>
+                        </div>
+                        <div class="dropdown-item">
+                            <a href="#" class="dropdown-link">Home Loan</a>
+                        </div>
+                        <div class="dropdown-item">
+                            <a href="#" class="dropdown-link">Credit Card</a>
+                        </div>
+                    </div>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">Investment <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown">
+                        <div class="dropdown-item">
+                            <a href="#" class="dropdown-link">Saving Account</a>
+                        </div>
+                        <div class="dropdown-item">
+                            <a href="#" class="dropdown-link">Mutual Funds</a>
+                        </div>
+                        <div class="dropdown-item">
+                            <a href="#" class="dropdown-link">Stock Trading</a>
+                        </div>
+                    </div>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">Insurance <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown">
+                        <div class="dropdown-item">
+                            <a href="#" class="dropdown-link">Health Insurance</a>
+                        </div>
+                        <div class="dropdown-item">
+                            <a href="#" class="dropdown-link">Motor Insurance</a>
+                        </div>
+                        <div class="dropdown-item">
+                            <a href="#" class="dropdown-link">Two Wheeler Insurance</a>
+                        </div>
+                    </div>
+                </li>
+                <li class="nav-item">
+                  <a href="#" class="nav-link active">About Us <i class="fas fa-chevron-down"></i></a>
+                     <div class="dropdown">
+                        <div class="dropdown-item">
+                      <a href="#" class="dropdown-link">Our Story</a>
+                        </div>
+                      <div class="dropdown-item">
+                         <a href="#" target="_self" class="dropdown-link">Team</a>
+                      </div>
+                      <div class="dropdown-item">
+                        <a href="#" class="dropdown-link">Careers</a>
+                      </div>
+                      <div class="dropdown-item">
+                        <a href="#" target="_self" class="dropdown-link">Contact Us</a>
+                      </div>
+                    </div>
+                  </li>
+
+                <li class="nav-btn">
+                  <a href="#" 
+                    target="_self" style="display:inline-block; padding:12px 24px; background:linear-gradient(290deg, #f58220, #004b87); color:#fff; text-decoration:none; border-radius:6px; font-weight:600;">
+                    Log In
+                  </a>
+                </li>
+            </ul>
+            
+            <button class="hamburger">
+                <i class="fas fa-bars"></i>
+            </button>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="about-hero page-load">
+            <div class="container">
+                <div class="about-hero-content">
+                    <h1 class="fade-in">About Kredify</h1>
+                    <p class="fade-in delay-1">Empowering millions with smart financial solutions since 2018. Your trusted partner in achieving financial freedom.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Our Story Section -->
+        <section class="our-story">
+            <div class="container">
+                <h2 class="section-title fade-in">Our Story</h2>
+                <div class="story-content">
+                    <div class="story-text slide-in-left">
+                        <h3>Transforming Financial Services</h3>
+                        <p>Founded in 2018, Kredify emerged from a simple yet powerful vision: to make financial services accessible, transparent, and hassle-free for everyone. We noticed that traditional banking and financial institutions often created barriers that prevented people from accessing the funds they needed.</p>
+                        <p>Our journey began with a small team of financial experts and technology enthusiasts who believed that technology could bridge the gap between financial institutions and customers. We started by simplifying the loan application process, making it digital, transparent, and user-friendly.</p>
+                        <p>Today, we've helped over 500,000 customers secure loans, insurance, and investment products worth more than ₹2,000 crores. Our platform connects customers with 50+ leading banks and financial institutions, ensuring they get the best possible deals.</p>
+                        
+                        <div class="story-stats">
+                            <div class="stat-item fade-in">
+                                <div class="stat-number">500K+</div>
+                                <div class="stat-label">Happy Customers</div>
+                            </div>
+                            <div class="stat-item fade-in delay-1">
+                                <div class="stat-number">₹2000Cr+</div>
+                                <div class="stat-label">Loan Disbursed</div>
+                            </div>
+                            <div class="stat-item fade-in delay-2">
+                                <div class="stat-number">50+</div>
+                                <div class="stat-label">Partner Banks</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="story-visual slide-in-right">
+                        <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Our Team" class="story-image">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mission & Vision Section -->
+        <section class="mission-vision">
+            <div class="container">
+                <h2 class="section-title fade-in">Our Mission & Vision</h2>
+                <div class="mission-grid">
+                    <div class="mission-card fade-in">
+                        <div class="mission-icon">
+                            <i class="fas fa-bullseye"></i>
+                        </div>
+                        <h3>Our Mission</h3>
+                        <p>To democratize access to financial services by leveraging technology to create simple, transparent, and personalized solutions. We aim to break down barriers that prevent individuals and businesses from achieving their financial goals, making quality financial products accessible to everyone regardless of their background or location.</p>
+                    </div>
+                    <div class="mission-card fade-in delay-1">
+                        <div class="mission-icon">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                        <h3>Our Vision</h3>
+                        <p>To become India's most trusted financial platform that empowers 10 million Indians to achieve financial freedom by 2030. We envision a future where financial decisions are made with confidence, clarity, and convenience, enabled by technology that understands and adapts to individual needs.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Values Section -->
+        <section class="our-values">
+            <div class="container">
+                <h2 class="section-title fade-in">Our Values</h2>
+                <div class="values-grid">
+                    <div class="value-card fade-in">
+                        <div class="value-icon">
+                            <i class="fas fa-user-shield"></i>
+                        </div>
+                        <h3>Trust & Transparency</h3>
+                        <p>We believe in complete transparency with our customers. No hidden charges, no surprises - just honest, clear communication about every aspect of your financial journey.</p>
+                    </div>
+                    <div class="value-card fade-in delay-1">
+                        <div class="value-icon">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        <h3>Innovation</h3>
+                        <p>We continuously evolve our technology and processes to deliver better, faster, and more personalized financial solutions that meet the changing needs of our customers.</p>
+                    </div>
+                    <div class="value-card fade-in delay-2">
+                        <div class="value-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <h3>Customer First</h3>
+                        <p>Our customers are at the heart of everything we do. We listen, understand, and respond to their needs with empathy and expertise, ensuring their financial success is our success.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Team Section -->
+        <section class="our-team">
+            <div class="container">
+                <h2 class="section-title fade-in">Meet Our Leadership</h2>
+                <div class="team-grid">
+                    <div class="team-card fade-in">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Rahul Sharma" class="team-image">
+                        <div class="team-info">
+                            <h3 class="team-name">Rahul Sharma</h3>
+                            <p class="team-role">Founder & CEO</p>
+                            <p class="team-desc">Former banking executive with 15+ years of experience in financial services and technology.</p>
+                        </div>
+                    </div>
+                    <div class="team-card fade-in delay-2">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Amit Kumar" class="team-image">
+                        <div class="team-info">
+                            <h3 class="team-name">Amit Kumar</h3>
+                            <p class="team-role">Head of Operations</p>
+                            <p class="team-desc">Operations specialist focused on creating seamless customer experiences and efficient processes.</p>
+                        </div>
+                    </div>
+                    <div class="team-card fade-in delay-2">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Amit Kumar" class="team-image">
+                        <div class="team-info">
+                            <h3 class="team-name">Amit Kumar</h3>
+                            <p class="team-role">Head of Operations</p>
+                            <p class="team-desc">Operations specialist focused on creating seamless customer experiences and efficient processes.</p>
+                        </div>
+                    </div>
+                    <div class="team-card fade-in delay-2">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Amit Kumar" class="team-image">
+                        <div class="team-info">
+                            <h3 class="team-name">Amit Kumar</h3>
+                            <p class="team-role">Head of Operations</p>
+                            <p class="team-desc">Operations specialist focused on creating seamless customer experiences and efficient processes.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="about-cta">
+            <div class="container">
+                <div class="cta-content">
+                    <h2 class="fade-in">Ready to Begin Your Financial Journey?</h2>
+                    <p class="fade-in delay-1">Join millions of satisfied customers who have transformed their financial lives with Kredify.</p>
+                    <div class="cta-buttons">
+                        <a href="#" class="btn-primary fade-in">Get Started Today</a>
+                        <a href="#" class="btn-secondary fade-in delay-1">Contact Our Team</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-wave">
+            <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" class="shape-fill"></path>
+            </svg>
+        </div>
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <div class="footer-logo-wrapper">
+                    <img src="https://i.ibb.co/hxRF66C4/Gemini-Generated-Image-r5ibgzr5ibgzr5ib-removebg-preview.png" alt="OneClickLoan Logo" class="footer-logo-img">
+                    <span class="footer-logo-text">Kredify</span>
+                </div>
+                <p class="footer-description">Smart financial solutions for the modern world. Secure, reliable, and always evolving.</p>
+                <div class="social-links">
+                    <span class="follow-text">FOLLOW US</span>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon floating" style="animation-delay: 0s;">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="social-icon floating" style="animation-delay: 0.2s;">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="social-icon floating" style="animation-delay: 0.4s;">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="social-icon floating" style="animation-delay: 0.6s;">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="social-icon floating" style="animation-delay: 0.8s;">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-grid">
+                <div class="footer-column fade-in">
+                    <h3>Products</h3>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Personal Loan</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Business Loan</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Home Loan</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Health Insurance</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Motor Insurance</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Two Wheeler Insurance</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Credit Card</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Saving Account</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column fade-in delay-1">
+                    <h3>Tools</h3>
+                    <ul>
+                        <li><a href="#emi-calculator"><i class="fas fa-chevron-right"></i> EMI Calculator</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Credit Score</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Loan Calculator</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> SIP Calculator</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column fade-in delay-2">
+                    <h3>Resources</h3>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Check eligibility</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Blogs</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Videos</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Credit Cards</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column fade-in delay-3">
+                    <h3>Company</h3>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> About Kredify</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Contact Us</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Career</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Privacy & Policy</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Refund & Cancellation Policy</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Terms & Use</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Disclaimer</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Partners</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="footer-legal">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Cookie Policy</a>
+                </div>
+                <div class="footer-copyright">
+                    &copy; 2023 Kredify. All rights reserved.
+                </div>
+            </div>
+            
+            <div class="footer-disclaimer">
+                <h4>Disclaimer:</h4>
+                <p>All data and information presented on this platform is taken from reputable and official websites, recognized news outlets, and other trusted sources. While we strive for accuracy, Kredify cannot guarantee the complete correctness of every detail shared. Users are urged to meticulously review terms, conditions, and descriptions related to any product or service mentioned on our website or as advised by our advisors. Kredify shall not bear responsibility for any discrepancies, financial setbacks, or other issues arising from the use of information provided on this platform.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Navigation
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+        const navItems = document.querySelectorAll('.nav-item');
+
+        hamburger.addEventListener('click', (e) => {
+            e.stopPropagation(); 
+            navMenu.classList.toggle('active');
+            hamburger.innerHTML = navMenu.classList.contains('active') ? 
+                '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+        });
+
+        navItems.forEach(item => {
+            if (item.querySelector('.dropdown')) {
+                const navLink = item.querySelector('.nav-link');
+                
+                navLink.addEventListener('click', (e) => {
+                    if (window.innerWidth <= 1024) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        item.classList.toggle('active');
+                    }
+                });
+            }
+        });
+
+        // Close menu when clicking outside on mobile
+        document.addEventListener('click', (e) => {
+            if (window.innerWidth <= 1024 && navMenu.classList.contains('active')) {
+                if (!e.target.closest('.nav-menu') && !e.target.closest('.hamburger')) {
+                    navMenu.classList.remove('active');
+                    hamburger.innerHTML = '<i class="fas fa-bars"></i>';
+                    
+                    // Also close any open dropdowns
+                    navItems.forEach(item => {
+                        item.classList.remove('active');
+                    });
+                }
+            }
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Add animation classes and observe elements
+        function initAnimations() {
+            // Hero elements
+            document.querySelectorAll('.fade-in, .slide-in-left, .slide-in-right').forEach(element => {
+                observer.observe(element);
+            });
+            
+            // Story stats
+            document.querySelectorAll('.stat-item').forEach((item, index) => {
+                item.classList.add('fade-in');
+                item.style.transitionDelay = `${index * 0.2}s`;
+                observer.observe(item);
+            });
+            
+            // Mission cards
+            document.querySelectorAll('.mission-card').forEach((card, index) => {
+                card.classList.add('fade-in');
+                card.style.transitionDelay = `${index * 0.2}s`;
+                observer.observe(card);
+            });
+            
+            // Value cards
+            document.querySelectorAll('.value-card').forEach((card, index) => {
+                card.classList.add('fade-in');
+                card.style.transitionDelay = `${index * 0.2}s`;
+                observer.observe(card);
+            });
+            
+            // Team cards
+            document.querySelectorAll('.team-card').forEach((card, index) => {
+                card.classList.add('fade-in');
+                card.style.transitionDelay = `${index * 0.2}s`;
+                observer.observe(card);
+            });
+            
+            // Footer columns
+            document.querySelectorAll('.footer-column').forEach((column, index) => {
+                column.classList.add('fade-in');
+                column.style.transitionDelay = `${index * 0.2}s`;
+                observer.observe(column);
+            });
+        }
+
+        // Initial check
+        initAnimations();
+
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 1024 && navMenu.classList.contains('active')) {
+                navMenu.classList.remove('active');
+                hamburger.innerHTML = '<i class="fas fa-bars"></i>';
+                
+                // Also close any open dropdowns
+                navItems.forEach(item => {
+                    item.classList.remove('active');
+                });
+            }
+        });
+
+        // Add loading animation
+        window.addEventListener('load', () => {
+            document.body.style.opacity = '0';
+            document.body.style.transition = 'opacity 0.5s ease';
+            setTimeout(() => {
+                document.body.style.opacity = '1';
+            }, 100);
+        });
+
+        console.log('OneClickLoan About Us page loaded successfully!');
+    </script>
+</body>
+</html>
