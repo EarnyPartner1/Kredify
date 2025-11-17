@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OneClickCard - Health Insurance</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 30px;
+            background-color: #f1f4f8;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-top: 30px;
+        }
+        
+        .header h1 {
+            color: #4e25c9;
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+        }
+        
+        .header p {
+            color: #7f8c8d;
+            font-size: 1.2rem;
+        }
+        
+        .content-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 80px;
+            margin-bottom: 10px;
+            min-height: calc(100vh - 200px);
+        }
+        
+        .form-section {
+            flex: 0 0 500px;
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .form-title {
+            color: #4e25c9;
+            margin-bottom: 25px;
+            text-align: center;
+            font-size: 1.8rem;
+        }
+        
+        .card-form {
+            display: flex;
+            flex-direction: column;
+            /* gap: 20px; */
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 10px;
+        }
+        
+        .form-group label {
+            font-weight: 600;
+            color: #555;
+            margin-bottom: 8px;
+        }
+        
+        .form-group input {
+            padding: 14px 16px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s;
+            width: 100%;
+        }
+        
+        .form-group input:focus {
+            border-color: #4e25c9;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(78, 37, 201, 0.1);
+        }
+        
+        .submit-btn {
+            background: linear-gradient(135deg, #4e25c9 0%, #F19744 100%);
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 15px;
+            width: 100%;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .submit-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .success-message {
+            background-color: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            text-align: center;
+            display: none;
+        }
+        
+        .error-message {
+            background-color: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            text-align: center;
+            display: none;
+        }
+        
+        .graphic-section {
+            flex: 1;
+            min-width: 300px;
+            max-width: 600px;
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            height: 500px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #f1f4f8;
+            transition: all 0.5s ease;
+        }
+        
+        .graphic-image {
+            width: 100%;
+            height: 100%;
+            align-items: center;
+            /* object-fit: contain; */
+            transition: transform 0.5s;
+        }
+        
+        .graphic-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(78, 37, 201, 0.7);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            opacity: 0;
+            transition: opacity 0.5s;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .graphic-section:hover {
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+        
+        .graphic-section:hover .graphic-overlay {
+            opacity: 1;
+        }
+        
+        .graphic-section:hover .graphic-image {
+            transform: scale(1.05);
+        }
+        
+        .graphic-overlay h2 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+        }
+        
+        .graphic-overlay p {
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+            line-height: 1.8;
+        }
+        
+        .features-section {
+            background: white;
+            padding: 50px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.12);
+            margin-bottom: 60px;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #4e25c9;
+            font-size: 2.2rem;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature-item {
+            text-align: center;
+            padding: 25px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            background: #f9f9f9;
+            border-top: 4px solid #F19744;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .feature-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #4e25c9 0%, #F19744 100%);
+            opacity: 0;
+            z-index: -1;
+            transition: opacity 0.3s;
+        }
+        
+        .feature-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        
+        .feature-item:hover::before {
+            opacity: 1;
+        }
+        
+        .feature-item:hover .feature-icon,
+        .feature-item:hover .feature-title,
+        .feature-item:hover p {
+            color: white;
+        }
+        
+        .feature-icon {
+            font-size: 2.8rem;
+            color: #F19744;
+            margin-bottom: 20px;
+            transition: color 0.3s;
+        }
+        
+        .feature-title {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: #4e25c9;
+            transition: color 0.3s;
+        }
+        
+        .feature-item p {
+            transition: color 0.3s;
+        }
+        
+        .eligibility-section {
+            background: white;
+            padding: 50px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.12);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .eligibility-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            align-items: center;
+        }
+        
+        .eligibility-list {
+            list-style-type: none;
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .eligibility-list li {
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            font-size: 1.1rem;
+        }
+        
+        .eligibility-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .eligibility-list i {
+            color: #F19744;
+            margin-right: 15px;
+            font-size: 1.3rem;
+        }
+        
+        .eligibility-image {
+            flex: 1;
+            min-width: 300px;
+            height: 350px;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            transition: all 0.5s ease;
+        }
+        
+        .eligibility-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .eligibility-image-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(78, 37, 201, 0.7);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            opacity: 0;
+            transition: opacity 0.5s;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .eligibility-image:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+        
+        .eligibility-image:hover img {
+            transform: scale(1.05);
+        }
+        
+        .eligibility-image:hover .eligibility-image-overlay {
+            opacity: 1;
+        }
+        
+        .eligibility-image-overlay h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+        
+        .eligibility-image-overlay p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 1200px) {
+            .content-wrapper {
+                gap: 60px;
+            }
+            
+            .form-section {
+                flex: 0 0 450px;
+            }
+            
+            .graphic-section {
+                height: 450px;
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .header h1 {
+                font-size: 2.4rem;
+            }
+            
+            .form-title,
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .graphic-overlay h2 {
+                font-size: 2rem;
+            }
+            
+            .graphic-overlay p {
+                font-size: 1.1rem;
+            }
+            
+            .features-grid {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 25px;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .content-wrapper {
+                gap: 40px;
+                flex-direction: column;
+            }
+            
+            .form-section {
+                flex: 1 1 100%;
+                width: 100%;
+                max-width: 500px;
+                margin: 0 auto;
+                padding: 30px;
+            }
+            
+            .graphic-section {
+                height: 400px;
+                max-width: 100%;
+            }
+            
+            .features-section {
+                padding: 40px 30px;
+            }
+            
+            .eligibility-section {
+                padding: 40px 30px;
+            }
+            
+            .eligibility-content {
+                flex-direction: column;
+            }
+            
+            .eligibility-image {
+                width: 100%;
+                height: 300px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .container {
+                padding: 20px;
+            }
+            
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .header p {
+                font-size: 1rem;
+            }
+            
+            .form-title,
+            .section-title {
+                font-size: 1.6rem;
+                margin-bottom: 20px;
+            }
+            
+            .form-section {
+                padding: 25px;
+            }
+            
+            .graphic-section {
+                height: 350px;
+            }
+            
+            .graphic-overlay h2 {
+                font-size: 1.6rem;
+            }
+            
+            .graphic-overlay p {
+                font-size: 1rem;
+                margin-bottom: 15px;
+            }
+            
+            .feature-item {
+                padding: 20px;
+            }
+            
+            .feature-icon {
+                font-size: 2.2rem;
+            }
+            
+            .feature-title {
+                font-size: 1.2rem;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .eligibility-image {
+                height: 250px;
+            }
+        }
+        
+        @media (max-width: 400px) {
+            .container {
+                padding: 15px;
+            }
+            
+            .form-section {
+                padding: 20px 15px;
+            }
+            
+            .graphic-section {
+                height: 300px;
+            }
+            
+            .graphic-overlay {
+                padding: 20px;
+            }
+            
+            .features-section,
+            .eligibility-section {
+                padding: 30px 20px;
+            }
+            
+            .form-group input {
+                padding: 12px 14px;
+            }
+            
+            .submit-btn {
+                padding: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>OneClickCard - Health Insurance</h1>
+            <p>Get comprehensive health insurance with exclusive benefits</p>
+        </div>
+        
+        <div class="content-wrapper">
+            <div class="form-section">
+                <h2 class="form-title">Apply for Health Insurance</h2>
+                <form id="cardForm" class="card-form">
+                    <div class="form-group">
+                        <label for="fullName">Full Name*</label>
+                        <input type="text" id="fullName" name="fullName" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email*</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Mobile Number*</label>
+                        <input type="tel" id="phone" name="phone" required pattern="[0-9]{10}">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="city">City*</label>
+                        <input type="text" id="city" name="city" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="monthlyIncome">Monthly Income (₹)*</label>
+                        <input type="number" id="monthlyIncome" name="monthlyIncome" min="25000" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="familyMembers">Family Members to Cover*</label>
+                        <input type="number" id="familyMembers" name="familyMembers" min="1" required>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn" id="submitBtn">Apply Now</button>
+                    
+                    <div id="successMessage" class="success-message">
+                        <i class="fas fa-check-circle"></i> Thank you for your application! Our executive will contact you shortly.
+                    </div>
+                    
+                    <div id="errorMessage" class="error-message">
+                        <i class="fas fa-exclamation-circle"></i> <span id="errorText">There was an error submitting your application. Please try again later.</span>
+                    </div>
+                </form>
+            </div>
+            
+            <div class="graphic-section">
+                <img src="https://i.ibb.co/vvR850JV/10352134-removebg-preview.png" alt="Health Insurance Illustration" class="graphic-image">
+                <div class="graphic-overlay">
+                    <h2>Why Choose Our Health Insurance?</h2>
+                    <p>Comprehensive coverage for you and your family</p>
+                    <p>Cashless hospitalization at 5000+ network hospitals</p>
+                    <p>Coverage for pre and post hospitalization expenses</p>
+                    <p>24/7 customer support for all your queries</p>
+                    <p>Quick claim settlement with minimal documentation</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="features-section">
+            <h2 class="section-title">Insurance Features</h2>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-hospital"></i>
+                    </div>
+                    <h3 class="feature-title">Cashless Treatment</h3>
+                    <p>Access to 5000+ network hospitals across India with cashless hospitalization</p>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-rupee-sign"></i>
+                    </div>
+                    <h3 class="feature-title">Tax Benefits</h3>
+                    <p>Save up to ₹75,000 under section 80D of Income Tax Act</p>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-procedures"></i>
+                    </div>
+                    <h3 class="feature-title">Room Rent Coverage</h3>
+                    <p>Private room accommodation in network hospitals with no sub-limits</p>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-ambulance"></i>
+                    </div>
+                    <h3 class="feature-title">Ambulance Cover</h3>
+                    <p>Emergency ambulance charges covered up to ₹5000 per hospitalization</p>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-briefcase-medical"></i>
+                    </div>
+                    <h3 class="feature-title">Day Care Procedures</h3>
+                    <p>Coverage for 500+ day care treatments without 24-hour hospitalization</p>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <h3 class="feature-title">Preventive Health Checkup</h3>
+                    <p>Annual health checkups covered up to ₹5000 per policy year</p>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-pills"></i>
+                    </div>
+                    <h3 class="feature-title">Alternative Treatments</h3>
+                    <p>Coverage for Ayurveda, Homeopathy and Unani treatments</p>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-globe-asia"></i>
+                    </div>
+                    <h3 class="feature-title">Worldwide Coverage</h3>
+                    <p>Emergency medical coverage during international travel</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="eligibility-section">
+            <h2 class="section-title">Eligibility Criteria</h2>
+            <div class="eligibility-content">
+                <ul class="eligibility-list">
+                    <li><i class="fas fa-check-circle"></i> Indian resident aged between 18-65 years</li>
+                    <li><i class="fas fa-check-circle"></i> Minimum sum insured of ₹5 lakhs</li>
+                    <li><i class="fas fa-check-circle"></i> No pre-existing disease waiting period for applicants below 45 years</li>
+                    <li><i class="fas fa-check-circle"></i> Coverage available for spouse, children, parents and parents-in-law</li>
+                    <li><i class="fas fa-check-circle"></i> Valid KYC documents required</li>
+                </ul>
+                
+                <div class="eligibility-image">
+                    <img src="https://i.ibb.co/r2z8rXs3/Screenshot-2025-08-08-132235-removebg-preview.png" alt="Eligibility Criteria">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('cardForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const submitBtn = document.getElementById('submitBtn');
+            const successMessage = document.getElementById('successMessage');
+            const errorMessage = document.getElementById('errorMessage');
+            const errorText = document.getElementById('errorText');
+            
+            // Hide previous messages
+            successMessage.style.display = 'none';
+            errorMessage.style.display = 'none';
+            
+            // Disable submit button
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Processing...';
+            
+            try {
+                // Prepare form data
+                const formData = {
+                    fullName: document.getElementById('fullName').value,
+                    email: document.getElementById('email').value,
+                    phone: document.getElementById('phone').value,
+                    city: document.getElementById('city').value,
+                    monthlyIncome: document.getElementById('monthlyIncome').value,
+                    familyMembers: document.getElementById('familyMembers').value,
+                    source: 'OneClickCard Website',
+                    product: 'Health Insurance'
+                };
+
+                // API endpoint with token
+                const apiUrl = 'https://integration.pqa.salesmax.ai/salesmax/leads?token=ga8Sjs4YrV71-9SodTT6Gw';
+                
+                // Send data to Salesmax API
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(formData)
+                });
+                
+                const responseData = await response.json();
+                
+                if (response.ok && responseData.success) {
+                    // Show success message
+                    successMessage.style.display = 'block';
+                    
+                    // Reset form
+                    document.getElementById('cardForm').reset();
+                    
+                    // Scroll to success message
+                    successMessage.scrollIntoView({ behavior: 'smooth' });
+                } else {
+                    // Show error message from API if available
+                    const errorMsg = responseData.message || 'There was an error submitting your application.';
+                    errorText.textContent = errorMsg;
+                    errorMessage.style.display = 'block';
+                    errorMessage.scrollIntoView({ behavior: 'smooth' });
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                errorText.textContent = 'There was a network error. Please check your connection and try again.';
+                errorMessage.style.display = 'block';
+                errorMessage.scrollIntoView({ behavior: 'smooth' });
+            } finally {
+                // Re-enable submit button
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Apply Now';
+            }
+        });
+    </script>
+</body>
+</html>
